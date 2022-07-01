@@ -1,3 +1,5 @@
+EN COURS DE REDACTION
+
 Suite à la demande de tutoriel depuis la publication de ma carte météo réalisée avec l'intégration Button-Card, je vais vous expliquer le principe de la structure de cette carte afin que vous puissiez la reproduire de votre coté.
 
 <a href="https://zupimages.net/viewer.php?id=22/26/giog.png"><img src="https://zupimages.net/up/22/26/giog.png" alt="" /></a>
