@@ -1,6 +1,19 @@
-Suite à la demande de tutoriel depuis la publication de ma carte météo réalisée avec l'intégration Button-Card, je vais vous expliquer le principe de la structure de cette carte afin que vous puissiez la reproduire de votre coté.
+
+###  **Merci d'indiquer l'url de cette page pour tout partage**
+
+> N'hésitez pas à laisser un commentaire, c'est comme ça que les choses peuvent avancer et s'améliorer.
+> Si vous aimez ce tutoriel, cliquez sur _**Star**_ en haut à droite de l'écran pour dire que vous avez appréciez 
+> Plus j'aurai d'étoile et plus je serai heureux de partager mes autres codes avec vous 😉
+
+
+Suite à la demande de tutoriel depuis la publication de ma carte météo sur le groupe FaceBook [Home Assistant - groupe francophone](https://www.facebook.com/groups/homeassistantgroupefrance/) je vais vous expliquer le principe de la structure de cette carte afin que vous puissiez la reproduire de votre coté.
 
 <a href="https://zupimages.net/viewer.php?id=22/26/giog.png"><img src="https://zupimages.net/up/22/26/giog.png" alt="" /></a>
+
+### Compétences requises
+En plus du langage YAML, vous devez avoir des bases en HTML et CSS
+
+ 
 
 Dans un premier temps, vous aurez besoin de différentes intégrations listés ci-dessous. Je vous laisse le plaisir de les installer, je ne vais pas faire de tuto pour cela, vous trouverez facilement les explications sur internet.
 
@@ -65,19 +78,43 @@ Soyez sympa, il y a surement des oublis que vous pourrez facilement ajouté
       meteo_fr:
         friendly_name: meteo fr
         value_template: >-
+          {%if is_state("sensor.openweathermap_condition", "clear")  %}
+            Ciel dégagé
           {%if is_state("sensor.openweathermap_condition", "clear-night")  %}
             Nuit claire
           {% elif is_state("sensor.openweathermap_condition", "cloudy")  %}
             Nuageux
+          {% elif is_state("sensor.openweathermap_condition", "fog")  %}
+            Brouillard
+          {% elif is_state("sensor.openweathermap_condition", "hail")  %}
+            Risque de grèle
+          {% elif is_state("sensor.openweathermap_condition", "lightning")  %}
+            Orages
+          {% elif is_state("sensor.openweathermap_condition", "lightning-rainy")  %}
+            Pluies orageuses
           {% elif is_state("sensor.openweathermap_condition", "partlycloudy") %} 
             Partiellement nuageux
-          {% elif is_state("sensor.openweathermap_condition", "sunny")  %}
-            Ensoleillé
+          {% elif is_state("sensor.openweathermap_condition", "pouring") %} 
+            Pluie forte
           {% elif is_state("sensor.openweathermap_condition", "rainy")  %}
             Pluvieux
+          {% elif is_state("sensor.openweathermap_condition", "snow") %} 
+            Neige
+          {% elif is_state("sensor.openweathermap_condition", "snowy") %} 
+            Pluie verglaçante
+          {% elif is_state("sensor.openweathermap_condition", "cloudy")  %}
+            Nuageux
+          {% elif is_state("sensor.openweathermap_condition", "sunny")  %}
+            Ensoleillé
+          {% elif is_state("sensor.openweathermap_condition", "windy") %} 
+            Venteux
+          {% elif is_state("sensor.openweathermap_condition", "windy-variant") %} 
+            Venteux variable
+          {% elif is_state("sensor.openweathermap_condition", "execptional") %} 
+            Exceptionnel
           {%- else -%}
             Condition non définie
-          {%- endif %}
+          {%- endif %}   
 ``` 
 
 ### Météo Indice UV (Aussi fait maison)
@@ -129,7 +166,7 @@ Remplacez XXX à la ligne "{% set indice_uv = states.sensor.xxx_uv.state|float|r
          {% elif ventVitesse >= 8 and ventVitesse <= 10.7 %}
            Brise fraîche
          {% elif ventVitesse >= 10.8 and ventVitesse <= 13.8 %}
-            	Forte brise
+           Forte brise
          {% elif ventVitesse >= 13.9 and ventVitesse <= 17.1 %}
            Vent fort
          {% elif ventVitesse >= 17.2 and ventVitesse <= 20.7 %}
@@ -149,7 +186,7 @@ Remplacez XXX à la ligne "{% set indice_uv = states.sensor.xxx_uv.state|float|r
 Voilà, nous en avons fini pour les sensors je vous invite à redémarrer HA afin de passer à la carte en elle même.
 
 ***
-    
+   #  La Carte (Lovelace)
 Rendez-vous sur votre tableau de bord et cliquez "Ajouter une carte" (bouton en bas à droite) ensuite sélectionnez la carte "Manuel" tout en bas de la liste des cartes disponibles. 
 Dans le code suivant remplacez "**_VOTRE_COMMUNE_**" par le nom de votre commune.
 Dans "**_temperature_label_**" j'utilise mon capteur de température externe pour plus de précision mais si vous n'en avez pas, vous pouvez utiliser OpenWeatherMap ou Météo France pour la température ressentie.
@@ -350,10 +387,8 @@ type: custom:button-card
  
 ``` 
 
-**Information**
+**Informations**
 
 A l'ajout du code sur GitHub, je me suis rendu compte que la mise à jour de l'heure n'était pas automatique, je cherche à remédier à ce problème.
 En vous remerciant pour votre indulgence sur mon code qui n'est pas forcement optimisé, je ne suis pas codeur pro 😉
-
-N'hésitez pas à laisser un commentaire, c'est comme ça que les choses peuvent avancer et s'améliorer.
-Si vous aimez ce tutoriel, cliquez sur Star en haut à droite de l'écran pour dire que vous avez appréciez 😉
+Certains des codes (sensors) de ce tutoriel peuvent être écrits de manières plus propre (pro) mais s'ils sont codés de cette manière c'est pour des raisons simple d'implémentation dans d'autres codes/sensors.
