@@ -146,7 +146,7 @@ Remplacez XXX à la ligne "{% set indice_uv = states.sensor.xxx_uv.state|float|r
           Pas de vent         
          {%- endif %}
 ```  
-Voilà, nous en avons fini pour les sensors, passons maintenant à la carte en elle même.
+Voilà, nous en avons fini pour les sensors je vous invite à redémarrer HA afin de passer à la carte en elle même.
 
 ***
     
@@ -353,6 +353,7 @@ type: custom:button-card
 **Information**
 
 A l'ajout du code sur GitHub, je me suis rendu compte que la mise à jour de l'heure n'était pas automatique, je cherche à remédier à ce problème.
-En vous remerciant pour votre indulgence sur mon code qui n'est pas forcement optimisé, je ne suis pas codeur pro ;)
+En vous remerciant pour votre indulgence sur mon code qui n'est pas forcement optimisé, je ne suis pas codeur pro 😉
 
 N'hésitez pas à laisser un commentaire, c'est comme ça que les choses peuvent avancer et s'améliorer.
+Si vous aimez ce tutoriel, cliquez sur Star en haut à droite de l'écran pour dire que vous avez appréciez 😉
