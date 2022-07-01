@@ -151,7 +151,7 @@ Voilà, nous en avons fini pour les sensors, passons maintenant à la carte en e
 ***
     
 Rendez-vous sur votre tableau de bord et cliquez "Ajouter une carte" (bouton en bas à droite) ensuite sélectionnez la carte "Manuel" tout en bas de la liste des cartes disponibles. 
-Dans le code suivant remplacez **_VOTRE_COMMUNE_** par le nom de votre commune.
+Dans le code suivant remplacez "**_VOTRE_COMMUNE_**" par le nom de votre commune.
 Dans "**_temperature_label_**" j'utilise mon capteur de température externe pour plus de précision mais si vous n'en avez pas, vous pouvez utiliser OpenWeatherMap ou Météo France pour la température ressentie.
 Pour touver vos codes couleurs RGB vous pouvez utiliser le site suivant : https://www.rapidtables.com/web/color/RGB_Color.html
 
@@ -351,6 +351,7 @@ type: custom:button-card
 ``` 
 
 **Information**
+
 A l'ajout du code sur GitHub, je me suis rendu compte que la mise à jour de l'heure n'était pas automatique, je cherche à remédier à ce problème.
 En vous remerciant pour votre indulgence sur mon code qui n'est pas forcement optimisé, je ne suis pas codeur pro ;)
 
