@@ -82,6 +82,7 @@ Soyez sympa, il y a surement des oublis que vous pourrez facilement ajouté
 ``` 
 
 ### Météo Indice UV (Aussi fait maison)
+Remplacez XXX à la ligne "{% set indice_uv = states.sensor.xxx_uv.state|float|round(0) %}" par le nom de votre commune
 ``` 
   # Indice UV
   - platform: template
@@ -89,7 +90,7 @@ Soyez sympa, il y a surement des oublis que vous pourrez facilement ajouté
       meteo_indice_uv:
         friendly_name: "Météo indice UV"
         value_template: >-
-          {% set indice_uv = states.sensor.migny_uv.state|float|round(0) %}
+          {% set indice_uv = states.sensor.xxx_uv.state|float|round(0) %}
           Indice UV 
           {%if indice_uv <= 2  %}
              {{indice_uv}} : Faible
