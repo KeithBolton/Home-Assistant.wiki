@@ -1,5 +1,3 @@
-EN COURS DE REDACTION
-
 Suite à la demande de tutoriel depuis la publication de ma carte météo réalisée avec l'intégration Button-Card, je vais vous expliquer le principe de la structure de cette carte afin que vous puissiez la reproduire de votre coté.
 
 <a href="https://zupimages.net/viewer.php?id=22/26/giog.png"><img src="https://zupimages.net/up/22/26/giog.png" alt="" /></a>
@@ -7,9 +5,10 @@ Suite à la demande de tutoriel depuis la publication de ma carte météo réali
 Dans un premier temps, vous aurez besoin de différentes intégrations listés ci-dessous. Je vous laisse le plaisir de les installer, je ne vais pas faire de tuto pour cela, vous trouverez facilement les explications sur internet.
 
 ### Intégrations
+* Hacs (obligatoire)
 * OpenWeatherMap 
 * Météo France 
-
+* Button-Card
 
 Une fois les intégrations ajoutées à votre HA, vous aurez besoin des sensors suivants : 
 ### Sensors utilisés
@@ -146,4 +145,213 @@ Remplacez XXX à la ligne "{% set indice_uv = states.sensor.xxx_uv.state|float|r
          {% else %}
           Pas de vent         
          {%- endif %}
-```      
+```  
+Voilà, nous en avons fini pour les sensors, passons maintenant à la carte en elle même.
+
+***
+    
+Rendez-vous sur votre tableau de bord et cliquez "Ajouter une carte" (bouton en bas à droite) ensuite sélectionnez la carte "Manuel" tout en bas de la liste des cartes disponibles. 
+Dans le code suivant remplacez **_VOTRE_COMMUNE_** par le nom de votre commune.
+Dans "**_temperature_label_**" j'utilise mon capteur de température externe pour plus de précision mais si vous n'en avez pas, vous pouvez utiliser OpenWeatherMap ou Météo France pour la température ressentie.
+Pour touver vos codes couleurs RGB vous pouvez utiliser le site suivant : https://www.rapidtables.com/web/color/RGB_Color.html
+
+```
+custom_fields:
+  name: |
+    [[[
+      return `
+        <span style="font-weight:bold;">
+            Météo VOTRE_COMMUNE -  ${states['sensor.date_v2'].state} à ${states['sensor.date_heure'].state}
+        </span>`
+    ]]]
+  temperature_label: |
+    [[[
+        return `
+          <span style="margin-top: -10px">
+            <span style="font-size:17px ; padding: 0px 0px 0px  0px; color:rgba(24, 142, 196,50%)">
+              _____________
+            </span><br/>
+            <span style="font-weight:bold; letter-spacing: -2px; margin: px 0px 0px 0px  ">
+              ${states['sensor.capteur_temp_ext_temperature'].state}</span> 
+              <sup style="font-size:12px; letter-spacing: -2px;">°C</sup>
+          </span>`
+      ]]]
+  temperature_Min_Max: |
+    [[[
+      return  states["sensor.weather_temperature_mini"].state + ' / '
+        + states["sensor.weather_temperature"].state 
+    ]]]
+  temperature_ressentie: |
+    [[[
+        return `
+        <div style="display:block;; margin: 20px 0px 0px 0px; text-align:left">
+
+          <div style="display:inline-block; float-left;">
+            <ha-icon
+            icon="mdi:thermometer"
+            style="width: 25px; height: 25px; margin:0px 0px 0px 0px; color: rgba(209,234,245,1);">
+            </ha-icon>
+          </div>
+
+          <div style="display:inline-block; float-left; margin:-20px 0px 0px 0px">   
+            <span style=" font-size:13px;">
+              Ressenti 
+            </span>
+          </div>
+        
+          <div style="font-size:20px; font-weight:bold; display:inline-gird; float-left; margin:0px 0px 0px 29px">
+              ${states['sensor.openweathermap_feels_like_temperature'].state} °C
+          </div>
+
+        </div>  
+
+
+        <div style="display:block;; margin: 0px 0px 0px 0px; text-align:left">
+          <div style="display:inline-block; float-left; margin: 20px 0px 0px 0px">
+            <ha-icon
+            icon="mdi:water-percent"
+            style="width: 25px; height: 25px; margin:0px 0px 0px 0px; color: rgba(209,234,245,1);">
+            </ha-icon>
+          </div>
+
+          <div style="display:inline-block; float-left; margin:0px 0px 0px 0px">   
+            <span style=" font-size:13px;">
+              Risque de pluie 
+            </span>
+          </div>
+        
+          <div style="font-size:20px; font-weight:bold; display:inline-gird; float-left; margin:0px 0px 0px 29px">
+             ${states['sensor.VOTRE_COMMUNE_rain_chance'].state} % 
+          </div>
+
+        </div> 
+
+
+        <div style="display:block;; margin: 20px 0px 0px 0px; text-align:left">
+          <div style="display:inline-block; float-left; margin: 0px 0px 0px 0px">
+            <ha-icon
+            icon="mdi:weather-windy"
+            style="width: 25px; height: 25px; margin:0px 0px 0px 0px; color: rgba(209,234,245,1);">
+            </ha-icon>
+          </div>
+
+          <div style="display:inline-block; float-left; margin:-20px 0px 0px px">   
+            <span style=" font-size:13px;">
+              Vent
+            </span>
+          </div>
+        
+          <div style="font-size:20px; font-weight:bold; display:inline-gird; float-left; margin:0px 0px 0px 29px">
+             ${states['sensor.meteo_force_du_vent'].state}
+          </div>
+
+        </div> 
+          `
+      ]]]
+  ciel: >
+    [[[ 
+
+    if (states["sensor.meteo_fr"].state == 'Ensoleillé') return `<ha-icon
+    icon="mdi:weather-sunny" style="color:#FFFF00"></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Pluvieux') return `<ha-icon
+    icon="mdi:weather-rainy" ></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Partiellement nuageux') return
+    `<ha-icon icon="mdi:weather-partly-cloudy" style="color:#CACACA"
+    ></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Nuageux') return `<ha-icon
+    icon="mdi:weather-partly-cloudy" style="color:#757573" ></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Nuit claire') return `<ha-icon
+    icon="mdi:weather-night" style="color:#FFFFFF" ></ha-icon>` 
+
+    ]]]
+  indice_uv: |
+    [[[
+        return `
+
+          <div style="font-size:12px; font-weight:bold; margin:0px 0px 0px 0px">
+             ${states['sensor.meteo_indice_uv'].state}
+          </div>
+
+          `
+      ]]]
+styles:
+  card:
+    - background: linear-gradient(45deg,rgba(24, 142, 196,100%), rgba(24, 125, 173,50%))
+    - height: 250px
+    - color: rgba(209,234,245,1)
+  custom_fields:
+    name:
+      - align-self: middle
+      - justify-self: start
+      - position: absolute
+      - top: 2%
+      - left: 2%
+      - font-size: 12px
+      - color: rgba(209,234,245,1)
+    temperature_label:
+      - background-color: rgba(16,84,146,1)
+      - box-shadow: 0px 0px 5px 0px rgb(255,255,255,20%)
+      - border-radius: 100px
+      - padding: 35px
+      - align-self: middle
+      - justify-self: start
+      - position: absolute
+      - top: 15%
+      - left: 2%
+      - font-size: 40px
+      - color: rgba(209,234,245,1)
+    temperature_Min_Max:
+      - padding-bottom: 2px
+      - align-self: middle
+      - justify-self: start
+      - position: absolute
+      - top: 65%
+      - left: 16%
+      - font-size: 12px
+      - color: rgba(116,228,239,1)
+    temperature_ressentie:
+      - padding-bottom: 2px
+      - align-self: middle
+      - justify-self: start
+      - position: absolute
+      - top: 5%
+      - left: 55%
+      - color: rgba(209,234,245,1)
+    ciel:
+      - padding-bottom: 0px
+      - align-self: middle
+      - justify-self: start
+      - position: absolute
+      - top: 22%
+      - left: 18%
+      - width: 10%
+      - color: rgba(209,234,245,1)
+    indice_uv:
+      - padding-bottom: 0px
+      - align-self: middle
+      - justify-self: start
+      - position: absolute
+      - top: 85%
+      - left: 12%
+      - color: rgba(209,234,245,1)
+  grid:
+    - grid-template-areas: >-
+        "i name" "temperature_label" "temperature_Min_Max"
+        "temperature_ressentie" "ciel" "indice_uv"
+    - grid-template-columns: 1fr
+    - grid-template-rows: >-
+        1fr min-content min-content min-content min-content min-content 
+        min-content 
+type: custom:button-card
+ 
+``` 
+
+**Information**
+A l'ajout du code sur GitHub, je me suis rendu compte que la mise à jour de l'heure n'était pas automatique, je cherche à remédier à ce problème.
+En vous remerciant pour votre indulgence sur mon code qui n'est pas forcement optimisé, je ne suis pas codeur pro ;)
+
+N'hésitez pas à laisser un commentaire, c'est comme ça que les choses peuvent avancer et s'améliorer.
