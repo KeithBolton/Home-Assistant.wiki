@@ -18,7 +18,7 @@ En plus du langage YAML, vous devez avoir des bases en HTML et CSS
 Dans un premier temps, vous aurez besoin de différentes intégrations listés ci-dessous. Je vous laisse le plaisir de les installer, je ne vais pas faire de tuto pour cela, vous trouverez facilement les explications sur internet.
 
 ### Intégrations
-* Hacs (obligatoire)
+* Hacs
 * OpenWeatherMap 
 * Météo France 
 * Button-Card
@@ -33,12 +33,13 @@ Une fois les intégrations ajoutées à votre HA, vous aurez besoin des sensors 
 * Vent (Fait maison également)
 
 
-***
 Passons maintenant aux choses sérieuses, ajoutons les sensors indispensables au bon fonctionnement de cette carte météo.
 Ouvrez votre fichier 'configuration.yaml' et ajoutez le premiers sensor de la liste.
 
-### Sensor Date
-Aucun mérite, j'ai trouvé le code sur le net, en vrai sur le GitHub de Aurel RV il me semble
+## Sensor
+
+### Date
+Aucun mérite, j'ai trouvé le code sur le net, en vrai sur le GitHub de [Aurel RV ](https://github.com/herveaurel?tab=repositories) il me semble
 ``` # Date du jour
   - platform: template
     sensors:
@@ -185,8 +186,8 @@ Remplacez XXX à la ligne "{% set indice_uv = states.sensor.xxx_uv.state|float|r
 ```  
 Voilà, nous en avons fini pour les sensors je vous invite à redémarrer HA afin de passer à la carte en elle même.
 
-***
-   #  La Carte (Lovelace)
+
+   ##  La Carte (Lovelace)
 Rendez-vous sur votre tableau de bord et cliquez "Ajouter une carte" (bouton en bas à droite) ensuite sélectionnez la carte "Manuel" tout en bas de la liste des cartes disponibles. 
 Dans le code suivant remplacez "**_VOTRE_COMMUNE_**" par le nom de votre commune.
 Dans "**_temperature_label_**" j'utilise mon capteur de température externe pour plus de précision mais si vous n'en avez pas, vous pouvez utiliser OpenWeatherMap ou Météo France pour la température ressentie.
