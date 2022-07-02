@@ -5,19 +5,29 @@
 > Si vous aimez ce tutoriel, cliquez sur _**Star**_ en haut à droite de l'écran pour dire que vous avez appréciez 
 > Plus j'aurai d'étoile et plus je serai heureux de partager mes autres codes avec vous 😉
 
+### MISE A JOUR 2022/07/02
+* Correctif de l'icone de la météo (emplacement)
+* Ajout de toutes les conditions météo disponibles sur OpenWeatherMap
+* Ajout de deux sensors pour le levé et le couché du soleil
+
+### MODIFICATIONS A VENIR
+Ajout des icones météo pour la nuit en prenant en compte le couché et le levé du soleil
+ 
 
 Suite à la demande de tutoriel depuis la publication de ma carte météo sur le groupe FaceBook [Home Assistant - groupe francophone](https://www.facebook.com/groups/homeassistantgroupefrance/) je vais vous expliquer le principe de la structure de cette carte afin que vous puissiez la reproduire de votre coté.
 
-<a href="https://zupimages.net/viewer.php?id=22/26/giog.png"><img src="https://zupimages.net/up/22/26/giog.png" alt="" /></a>
+<a href="https://zupimages.net/viewer.php?id=22/26/6hnu.png"><img src="https://zupimages.net/up/22/26/6hnu.png" alt="" /></a>
 
-### Compétences requises
+### COMPETENCES REQUISES
 En plus du langage YAML, vous devez avoir des bases en HTML et CSS
 
+### IMPORTANT
+Cette carte est optimisée pour une taille de carte de 402px x 280px, libre à vous de modifier les dimensions pour adapter cette carte à votre HA
  
 
 Dans un premier temps, vous aurez besoin de différentes intégrations listés ci-dessous. Je vous laisse le plaisir de les installer, je ne vais pas faire de tuto pour cela, vous trouverez facilement les explications sur internet.
 
-### Intégrations
+### INTEGRATIONS OBLIGATOIRES
 * Hacs
 * OpenWeatherMap 
 * Météo France 
@@ -36,7 +46,7 @@ Une fois les intégrations ajoutées à votre HA, vous aurez besoin des sensors 
 Passons maintenant aux choses sérieuses, ajoutons les sensors indispensables au bon fonctionnement de cette carte météo.
 Ouvrez votre fichier 'configuration.yaml' et ajoutez le premiers sensor de la liste.
 
-## Sensor
+### SENSORS
 
 ### Date
 Aucun mérite, j'ai trouvé le code sur le net, en vrai sur le GitHub de [Aurel RV ](https://github.com/herveaurel?tab=repositories) il me semble
@@ -60,14 +70,14 @@ Là, encore aucun mérite le code m'a été donné mais je ne sais plus par qui.
     sensors:
       weather_temperature:
         friendly_name: Weather Température Max
-        value_template: "{{ states.weather.migny.attributes.forecast[0].temperature|float|round(2) }}"
+        value_template: "{{ states.weather.XXX.attributes.forecast[0].temperature|float|round(2) }}"
         
   # Température mini prévue du jour
   - platform: template
     sensors:
       weather_temperature_mini:
         friendly_name: Weather Température Mini
-        value_template: "{{ states.weather.migny.attributes.forecast[0].templow|float|round(2) }}"
+        value_template: "{{ states.weather.XXX.attributes.forecast[0].templow|float|round(2) }}"
 ``` 
 
 ### Météo_fr (Pour la traduction des états du ciel, fait maison)
@@ -184,8 +194,30 @@ Remplacez XXX à la ligne "{% set indice_uv = states.sensor.xxx_uv.state|float|r
           Pas de vent         
          {%- endif %}
 ```  
+
+### Levé et couché du soleil
+Aucun mérite, le code m'a été donné par un membre du groupe Facebook
+```   
+  # Levé du soleil
+  - platform: template
+    sensors:
+      weather_leve_soleil:
+        friendly_name: Soleil levé
+        value_template: >-
+            {{as_timestamp(states.sun.sun.attributes.next_rising) | timestamp_custom("%-Hh%M")  }}
+
+  # Couché de soleil
+  - platform: template
+    sensors:
+      weather_couche_soleil:
+        friendly_name: Soleil couché
+        value_template: >-
+            {{as_timestamp(states.sun.sun.attributes.next_setting) | timestamp_custom("%-Hh%M")  }}
+```
+
 Voilà, nous en avons fini pour les sensors je vous invite à redémarrer HA afin de passer à la carte en elle même.
 
+ 
 
    ##  La Carte (Lovelace)
 Rendez-vous sur votre tableau de bord et cliquez "Ajouter une carte" (bouton en bas à droite) ensuite sélectionnez la carte "Manuel" tout en bas de la liste des cartes disponibles. 
@@ -273,7 +305,7 @@ custom_fields:
             </ha-icon>
           </div>
 
-          <div style="display:inline-block; float-left; margin:-20px 0px 0px px">   
+          <div style="display:inline-block; float-left; margin:-20px 0px 0px 0px">   
             <span style=" font-size:13px;">
               Vent
             </span>
@@ -289,37 +321,105 @@ custom_fields:
   ciel: >
     [[[ 
 
+
+    if (states["sensor.meteo_fr"].state == 'Ciel dégagé') return `<ha-icon
+    icon="mdi:weather-sunny" style="color:#FFFF00;"></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Nuit claire') return `<ha-icon
+    icon="mdi:weather-night" style="color:#FFFFFF; margin: 0% 0% 0%
+    3%"></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Nuageux') return `<ha-icon
+    icon="mdi:weather-partly-cloudy" style="color:#FFFFFF" ></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Bruillard') return `<ha-icon
+    icon="mdi:weather-fog" style="color:#C0C0C0" ></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Risque de grèle') return `<ha-icon
+    icon="mdi:weather-hail" style="color:#C0C0C0" ></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Orages') return `<ha-icon
+    icon="mdi:weather-lightning" style="color:#C0C0C0" ></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Pluies orageuses') return `<ha-icon
+    icon="mdi:weather-lightning-rainy" style="color:#C0C0C0" ></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Partiellement nuageux') return
+    `<ha-icon icon="mdi:weather-partly-cloudy" style="color:#FFFFFF"
+    ></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Pluie forte') return `<ha-icon
+    icon="mdi:weather-pouring" style="color:#FFFFFF" ></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Pluvieux') return `<ha-icon
+    icon="mdi:weather-rainy" style="color:#FFFFFF" ></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Neige') return `<ha-icon
+    icon="mdi:weather-snowy" style="color:#CACACA" ></ha-icon>` 
+
+    if (states["sensor.meteo_fr"].state == 'Pluie verglaçante') return `<ha-icon
+    icon="mdi:weather-snowy-rainy" style="color:#CACACA" ></ha-icon>` 
+
     if (states["sensor.meteo_fr"].state == 'Ensoleillé') return `<ha-icon
     icon="mdi:weather-sunny" style="color:#FFFF00"></ha-icon>` 
 
-    if (states["sensor.meteo_fr"].state == 'Pluvieux') return `<ha-icon
-    icon="mdi:weather-rainy" ></ha-icon>` 
+    if (states["sensor.meteo_fr"].state == 'Venteux') return `<ha-icon
+    icon="mdi:weather-windy" style="color:#FFFFFF"></ha-icon>` 
 
-    if (states["sensor.meteo_fr"].state == 'Partiellement nuageux') return
-    `<ha-icon icon="mdi:weather-partly-cloudy" style="color:#CACACA"
-    ></ha-icon>` 
+    if (states["sensor.meteo_fr"].state == 'Venteux variable') return `<ha-icon
+    icon="mdi:weather-windy-variant" style="color:#FFFFFF"></ha-icon>` 
 
-    if (states["sensor.meteo_fr"].state == 'Nuageux') return `<ha-icon
-    icon="mdi:weather-partly-cloudy" style="color:#757573" ></ha-icon>` 
-
-    if (states["sensor.meteo_fr"].state == 'Nuit claire') return `<ha-icon
-    icon="mdi:weather-night" style="color:#FFFFFF" ></ha-icon>` 
+    if (states["sensor.meteo_fr"].state == 'Exeptionnel') return `<ha-icon
+    icon="mdi:weather-sunny" style="color:#FFFF00"></ha-icon>` 
 
     ]]]
   indice_uv: |
     [[[
         return `
 
-          <div style="font-size:12px; font-weight:bold; margin:0px 0px 0px 0px">
+          <div style="font-size:12px; font-weight:normal; margin:0px 0px 0px 0px">
              ${states['sensor.meteo_indice_uv'].state}
           </div>
 
           `
       ]]]
+  soleil_leve: |
+    [[[
+        return `
+          <div style="display:inline-block; float-left;">
+            <ha-icon
+            icon="mdi:weather-sunset-up"
+            style="width: 20px; height: 20px; margin:0px 0px 0px 0px; color: rgba(209,234,245,1);">
+            </ha-icon>
+          </div>
+          <div style="display:inline-block; float-left; margin:-20px 0px 0px 0px">   
+            <span style=" font-size:13px;">
+              ${states['sensor.weather_leve_soleil'].state}
+            </span>
+          </div>      
+          `
+      ]]]
+  soleil_couche: |
+    [[[
+        return `
+          <div style="display:inline-block; float-left;">
+            <ha-icon
+            icon="mdi:weather-sunset-down"
+            style="width: 20px; height: 20px; margin:0px 0px 0px 0px; color: rgba(209,234,245,1);">
+            </ha-icon>
+          </div>
+          <div style="display:inline-block; float-left; margin:-20px 0px 0px 0px">   
+            <span style=" font-size:13px;">
+              ${states['sensor.weather_couche_soleil'].state}
+            </span>
+          </div>   
+          `
+      ]]]
 styles:
   card:
     - background: linear-gradient(45deg,rgba(24, 142, 196,100%), rgba(24, 125, 173,50%))
-    - height: 250px
+    - height: 280px
+    - width: 402px
     - color: rgba(209,234,245,1)
   custom_fields:
     name:
@@ -347,10 +447,28 @@ styles:
       - align-self: middle
       - justify-self: start
       - position: absolute
-      - top: 65%
-      - left: 16%
+      - top: 63%
+      - left: 17%
       - font-size: 12px
       - color: rgba(116,228,239,1)
+    soleil_leve:
+      - padding-bottom: 2px
+      - align-self: middle
+      - justify-self: start
+      - position: absolute
+      - top: 78%
+      - left: 5%
+      - font-size: 12px
+      - color: rgba(209,234,245,1)
+    soleil_couche:
+      - padding-bottom: 2px
+      - align-self: middle
+      - justify-self: start
+      - position: absolute
+      - top: 78%
+      - left: 27%
+      - font-size: 12px
+      - color: rgba(209,234,245,1)
     temperature_ressentie:
       - padding-bottom: 2px
       - align-self: middle
@@ -360,31 +478,31 @@ styles:
       - left: 55%
       - color: rgba(209,234,245,1)
     ciel:
-      - padding-bottom: 0px
       - align-self: middle
       - justify-self: start
       - position: absolute
-      - top: 22%
-      - left: 18%
-      - width: 10%
+      - top: 20%
+      - left: 16%
+      - width: 15%
       - color: rgba(209,234,245,1)
     indice_uv:
       - padding-bottom: 0px
       - align-self: middle
       - justify-self: start
       - position: absolute
-      - top: 85%
-      - left: 12%
+      - top: 89%
+      - left: 5%
       - color: rgba(209,234,245,1)
   grid:
     - grid-template-areas: >-
-        "i name" "temperature_label" "temperature_Min_Max"
+        "i name" "temperature_label" "temperature_Min_Max"  "soleil_leve_couche"
         "temperature_ressentie" "ciel" "indice_uv"
     - grid-template-columns: 1fr
     - grid-template-rows: >-
         1fr min-content min-content min-content min-content min-content 
-        min-content 
+        min-content  min-content 
 type: custom:button-card
+
  
 ``` 
 
