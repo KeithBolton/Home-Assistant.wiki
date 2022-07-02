@@ -92,7 +92,7 @@ Soyez sympa, il y a surement des oublis que vous pourrez facilement ajouté
         value_template: >-
           {%if is_state("sensor.openweathermap_condition", "clear")  %}
             Ciel dégagé
-          {%if is_state("sensor.openweathermap_condition", "clear-night")  %}
+          {% elif is_state("sensor.openweathermap_condition", "clear-night")  %}
             Nuit claire
           {% elif is_state("sensor.openweathermap_condition", "cloudy")  %}
             Nuageux
