@@ -11,8 +11,9 @@
 * Ajout de deux sensors pour le levé et le couché du soleil
 
 ### MODIFICATIONS A VENIR
-Ajout des icones météo pour la nuit en prenant en compte le couché et le levé du soleil
+* Ajout des icones météo pour la nuit en prenant en compte le couché et le levé du soleil
  
+ 
 
 Suite à la demande de tutoriel depuis la publication de ma carte météo sur le groupe FaceBook [Home Assistant - groupe francophone](https://www.facebook.com/groups/homeassistantgroupefrance/) je vais vous expliquer le principe de la structure de cette carte afin que vous puissiez la reproduire de votre coté.
 
