@@ -50,7 +50,7 @@ Ouvrez votre fichier 'configuration.yaml' et ajoutez le premiers sensor de la li
 ### SENSORS
 
 ### Date
-Aucun mérite, j'ai trouvé le code sur le net, en vrai sur le GitHub de [Aurel RV ](https://github.com/herveaurel?tab=repositories) il me semble
+J'ai trouvé le code sur le net, en vrai sur le GitHub de [Aurel RV ](https://github.com/herveaurel?tab=repositories) il me semble
 ``` # Date du jour
   - platform: template
     sensors:
@@ -64,7 +64,6 @@ Aucun mérite, j'ai trouvé le code sur le net, en vrai sur le GitHub de [Aurel 
 ```
 
 ### Température min et max de la journée
-Là, encore aucun mérite le code m'a été donné mais je ne sais plus par qui...
  ``` 
   # Température max prévue du jour
   - platform: template
@@ -197,7 +196,6 @@ Remplacez XXX à la ligne "{% set indice_uv = states.sensor.xxx_uv.state|float|r
 ```  
 
 ### Levé et couché du soleil
-Aucun mérite, le code m'a été donné par un membre du groupe Facebook
 ```   
   # Levé du soleil
   - platform: template
