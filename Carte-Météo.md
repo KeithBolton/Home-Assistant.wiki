@@ -37,6 +37,7 @@ Dans un premier temps, vous aurez besoin de différentes intégrations listés c
 Une fois les intégrations ajoutées à votre HA, vous aurez besoin des sensors suivants : 
 ### Sensors utilisés
 * Date
+* Heure
 * Température mini
 * Température maxi
 * Météo_fr (Pour la traduction des états du ciel, fait maison)
