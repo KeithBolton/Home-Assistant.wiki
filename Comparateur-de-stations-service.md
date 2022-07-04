@@ -5,7 +5,7 @@
 > Si vous aimez ce tutoriel, cliquez sur _**Star**_ en haut à droite de l'écran pour dire que vous avez appréciez 
 > Plus j'aurai d'étoile et plus je serai heureux de partager mes autres codes avec vous 😉
 
-Vous cherchez un comparateur de stations service afin de connaitre la station la moins cher en fonction du carburent alors ce petit Wiki est là pour vous ;) Bien évidement, ceci est utile si vous avez plusieurs stations service regroupées dans une petite zone, par exemple j'en ai 3 dans un rayon d'un kilomètre.
+Vous cherchez un comparateur de stations service afin de connaitre la station la moins cher en fonction du carburant alors ce petit Wiki est là pour vous ;) Bien évidement, ceci est utile si vous avez plusieurs stations service regroupées dans une petite zone, par exemple j'en ai 3 dans un rayon d'un kilomètre.
 
 Ce que je vous propose donc c'est de passer de l'image de gauche à celle de droite. 
 
@@ -16,7 +16,7 @@ Ce que je vous propose donc c'est de passer de l'image de gauche à celle de dro
 </tr>
 </table>
 
-Pour commencer, vous devez ajouter et configurer l'intégration [PrixCarburent](https://github.com/ryann72/prixCarburant-home-assistant) sur votre HA, pas de panique, tout est très bien expliqué sur la page du dépot.
+Pour commencer, vous devez ajouter et configurer l'intégration [PrixCarburant](https://github.com/ryann72/prixCarburant-home-assistant) sur votre HA, pas de panique, tout est très bien expliqué sur la page du dépot.
 
 Une fois ceci fait, il ne vous reste plus qu'à ajouter une carte **Markdown** pour récupérer les informations dans des variables et créer les conditions.
 
