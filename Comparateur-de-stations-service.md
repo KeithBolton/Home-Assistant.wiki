@@ -42,7 +42,7 @@ Exemple : Pour du gasoil, je vais récupérer dans une variable le prix au litre
 {% set E98_Carrefour = state_attr("sensor.prixcarburant_XXX3", "E98") %}
 ```
 
-Une fois ceci terminé, il faut maintenant comparer les stations entre elles. Pour cela, rien de plus simple que de déterminer la sation la moins en utilisant des conditions basiques. J'ai aussi ajouté la date de la dernière mise à jour des stations afin de s'assurer que les tarifs soient les bons. Je vous montre l'exemple pour le gasoil mais les conditions sont exactement les mêmes pour les autre carburents. Remplacez simplement le nom du carburent présent dans les variables pour comparer un autre carburent (exemple : Station_Gasoil_Nom -> Station_E10_Nom -> Station_SP98_Nom...).
+Une fois ceci terminé, il faut maintenant comparer les stations entre elles. Pour cela, rien de plus simple que de déterminer la sation la moins en utilisant des conditions basiques. J'ai aussi ajouté la date de la dernière mise à jour des stations afin de s'assurer que les tarifs soient les bons. Je vous montre l'exemple pour le gasoil mais les conditions sont exactement les mêmes pour les autre carburants. Remplacez simplement le nom du carburant présent dans les variables pour comparer un autre carburant (exemple : Station_Gasoil_Nom -> Station_E10_Nom -> Station_SP98_Nom...).
 
 ```
 {% if (Gasoil_Leclerc <= Gasoil_Intermarche and Gasoil_Leclerc <= Gasoil_Carrefour)  %}
