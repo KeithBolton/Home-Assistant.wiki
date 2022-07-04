@@ -24,7 +24,8 @@ Dans cette fenêtre, nous allons commencer par créer les différents variables 
 Exemple : Pour du gasoil, je vais récupérer dans une variable le prix au litre de chaque sations afin des les comparer entre elles et d'en ressortir la plus intéressante niveau prix au litre.
 
 
-```{% set Gasoil_Leclerc = state_attr("sensor.prixcarburant_XXX1", "Gasoil") %}
+```
+{% set Gasoil_Leclerc = state_attr("sensor.prixcarburant_XXX1", "Gasoil") %}
 {% set Gasoil_Intermarche = state_attr("sensor.prixcarburant_XXX2", "Gasoil") %}
 {% set Gasoil_Carrefour = state_attr("sensor.prixcarburant_XXX3", "Gasoil") %}
 
