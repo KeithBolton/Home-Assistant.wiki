@@ -1,3 +1,10 @@
+
+###  **Merci d'indiquer l'url de cette page pour tout partage**
+
+> N'hésitez pas à laisser un commentaire, c'est comme ça que les choses peuvent avancer et s'améliorer.
+> Si vous aimez ce tutoriel, cliquez sur _**Star**_ en haut à droite de l'écran pour dire que vous avez appréciez 
+> Plus j'aurai d'étoile et plus je serai heureux de partager mes autres codes avec vous 😉
+
 Vous cherchez un comparateur de stations service afin de connaitre la station la moins cher en fonction du carburent alors ce petit Wiki est là pour vous ;) Bien évidement, ceci est utile si vous avez plusieurs stations service regroupées dans une petite zone, par exemple j'en ai 3 dans un rayon d'un kilomètre.
 
 Ce que je vous propose donc c'est de passer de l'image de gauche à celle de droite. 
