@@ -130,3 +130,7 @@ Ah, j'allais oublier, la dernière colonne de ce tableau calcule le tarif du ple
 Une fois toutes ces étapes réalisées, vous devriez avoir ce résultat : 
 
 <a href="https://zupimages.net/viewer.php?id=22/27/kyui.png"><img src="https://zupimages.net/up/22/27/kyui.png" alt="" /></a>
+
+### Vidéo pour débutant => [https://youtu.be/bV-9juJ-v4Y](https://youtu.be/bV-9juJ-v4Y)
+
+Je vous explique comment ajouter/modifier des variables dans le code pour l'adapter à vos besoins 😉
