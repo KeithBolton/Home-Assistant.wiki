@@ -1,0 +1,1 @@
+Je me passe de l'intégration Digital-Clock et je la remplace par Button-Card et le résultat est plus sympa je trouve !
