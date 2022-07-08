@@ -1,7 +1,7 @@
 
 ###  **Merci d'indiquer l'url de cette page pour tout partage**
 
-> Si vous aimez ce tutoriel, cliquez sur _**Star**_ en haut à droite de l'écran pour dire que vous avez appréciez.
+> Si vous aimez ce tutoriel, cliquez sur ⭐️ en haut à droite de l'écran pour dire que vous avez appréciez.
 > Plus j'aurai d'⭐️ et plus je serai heureux de partager mes autres codes avec vous 😉
 
 ### MISE A JOUR 2022/07/02
