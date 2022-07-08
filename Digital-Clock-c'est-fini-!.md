@@ -1,3 +1,8 @@
+###  **Merci d'indiquer l'url de cette page pour tout partage**
+
+> Si vous aimez ce tutoriel, cliquez sur ⭐️ en haut à droite de l'écran pour dire que vous avez appréciez.
+> Plus j'aurai d'⭐️ et plus je serai heureux de partager mes autres codes avec vous 😉
+
 Je me passe de l'intégration Digital-Clock, je la remplace par Button-Card et le résultat est plus sympa je trouve !
 Regardez la carte de gauche est celle de Digital Clock, celles de droites sont celles réalisées avec Button Card. Je suis resté sur quelque chose de ressemblant pour l'exemple mais les possibiltés sont énormes car vous pouvez tout modifier, couleurs, taille, style & police d'écriture ainsi que le background. En parlant de background, il est aussi possible de changer sa couleur en fonction du levé et du couché du soleil par exemple. Libre à vous et à votre imagination débordante. 🙃
 
