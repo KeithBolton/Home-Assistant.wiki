@@ -42,9 +42,9 @@ _Pour mon RPI, j'ai placé à ventilo de PC qui traînait dans un tiroir, c'est 
 <li>Button-Card</li>
 <li>Mushroom</li>
 <li>Button text card</li>
-<li>[Weather Radar Card](https://github.com/Makin-Things/weather-radar-card)</li>
-<li>[Mini Graph Card](https://github.com/kalkih/mini-graph-card)</li>
-<li>[MeteoalarmCard](https://github.com/MrBartusek/MeteoalarmCard)</li>
+<li>Weather Radar Card</li>
+<li>Mini Graph Card</li>
+<li>MeteoalarmCard</li>
 </ul>
 </td>
 </tr>
