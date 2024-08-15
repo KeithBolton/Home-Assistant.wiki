@@ -4,7 +4,7 @@ Je vais publier ici mes codes afin de pouvoir les partager avec la communauté e
 
 Je me suis pris de passion pour l'intégration Button-Card qui me permet de me passer d'intégrations supplémentaires car il est possible de faire les mêmes choses.
 
-Pour commencer petit tour d'horizont de mon petit équipement : 
+Pour commencer petit tour d'horizon de mon petit équipement : 
 * Raspberry PI 4 2Go
 * Disque SSD 120Go (je sais c'est énorme)
 * ConBee2 (Clé ZigBee)
