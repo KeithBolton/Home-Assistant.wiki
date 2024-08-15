@@ -49,10 +49,3 @@ _Pour mon RPI, j'ai placé à ventilo de PC qui traînait dans un tiroir, c'est 
 </td>
 </tr>
 </table>
-
-## Mes codes
-[Carte Météo ](https://github.com/Guillaume36HA/Home-Assistant/wiki/Carte-M%C3%A9t%C3%A9o)
-
-[Comparateur de stations service](https://github.com/Guillaume36HA/Home-Assistant/wiki/Comparateur-de-stations-service)
-
-[Digital Clock c'est fini !](https://github.com/Guillaume36HA/Home-Assistant/wiki/Digital-Clock-c'est-fini-!)
