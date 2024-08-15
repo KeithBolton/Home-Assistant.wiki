@@ -19,7 +19,7 @@ Si vous souhaitez faire un relevé avec une température fixe, vous devez enregi
   piscine_temperature:
     name: Piscine Température 6h matin
     min: 5
-    max: 25
+    max: 40
     step: 0.1
     unit_of_measurement: "°C"
 ```
@@ -38,7 +38,7 @@ action:
   - data:
       value: "{{ states('sensor.___capteur_de_temperature___') | float }}"
     target:
-      entity_id: input_number.pisince_temperature
+      entity_id: input_number.piscine_temperature
     action: input_number.set_value
 mode: single
 ```
