@@ -12,7 +12,7 @@ Allez, c'est parti !
 
 ### 1 - Relevé fixe
 
-Si vous désirez faire un relevé avec une température fixe, vous devez enregistrer la température de l'eau à une heure précise et ce tous les jours. Dans ce cas, vous devez commencer par créer un input_number dans votre fichier "configuration.yaml"
+Si vous souhaitez faire un relevé avec une température fixe, vous devez enregistrer la température de l'eau à une heure précise chaque jour. Dans ce cas, commencez par créer un input_number dans votre fichier "configuration.yaml".
 
 ```input_number:
   # Enregistrement de la température de l'eau de la piscine
@@ -24,9 +24,9 @@ Si vous désirez faire un relevé avec une température fixe, vous devez enregis
     unit_of_measurement: "°C"
 ```
 
-J'ai indiqué une température mini de 5°C (pas de filtration en dessous) et une max de 40°C (pour être très large). Vous pouvez copier/coller le code, car il sera identique chez tout le monde. J'indique pas de filtration en dessous de 5°C car j'installe ma filtration quand l'eau est à 10/12°c mais dans le cas où un petit matin l'eau est en dessous de 10°c alors la filtration sera tout de même faite par précaution sur cette journée. 
+J'ai indiqué une température minimale de 5°C (pas de filtration en dessous) et une maximale de 40°C (pour être très large). Vous pouvez copier/coller le code, car il sera identique pour tout le monde. J'ai indiqué l'absence de filtration en dessous de 5°C car j'installe ma filtration quand l'eau est à 10/12°C, mais dans le cas où un matin l'eau est en dessous de 10°C, la filtration sera tout de même effectuée par précaution pour cette journée.
 
-Ensuite vous devez crer un automation pour enregister ce relevé de température. Pour faire simple, une fois sur la page de création d'une nouvelle automation, cliquez sur les 3 petits points en haut à droite et basculez en mode yaml et copiez le code ci-dessous. Vous devez simplement modifier le sensor "___capteur_de_temperature___" par celui de votre capteur de température.
+Ensuite, vous devez créer une automatisation pour enregistrer ce relevé de température. Pour faire simple, une fois sur la page de création d'une nouvelle automatisation, cliquez sur les trois petits points en haut à droite, basculez en mode YAML et copiez le code ci-dessous. Vous devez simplement modifier le sensor "capteur_de_temperature" par celui de votre capteur de température.
 
 ```alias: "Piscine : Enregistrer la température de l'eau à 6h du matin"
 description: Piscine Relevé de température
@@ -42,11 +42,11 @@ action:
     action: input_number.set_value
 mode: single
 ```
-A partir de là vous pouvez redémarrer HA et tous les matins à 6 heures, l'automation va enregistrer la température de l'eau de votre piscine dans l'input "piscine_temperature"
+À partir de là, vous pouvez redémarrer Home Assistant (HA) et tous les matins à 6 heures, l'automatisation enregistrera la température de l'eau de votre piscine dans l'input "piscine_temperature".
 
 ### 2 - Relevé adaptatif
 
-Ce type de relevé permet de modifier le planing de filtration tout au long de la journée pour une meilleure filtration à mon sens. Vous devez simplement modifier le sensor "___capteur_de_temperature___" par celui de votre capteur de température.
+Ce type de relevé permet de modifier le planning de filtration tout au long de la journée, offrant ainsi une meilleure filtration à mon sens. Vous devez simplement modifier le capteur "capteur_de_temperature" par celui de votre capteur de température.
 
 ```
   - platform: template
@@ -60,21 +60,21 @@ Ce type de relevé permet de modifier le planing de filtration tout au long de l
 
 ## Gestion de la filtration
 
-Maintenent que nous connaissons la température de l'eau de notre piscine, il est temps de passer à la gestion de la filtration.
+Maintenant que nous connaissons la température de l'eau de notre piscine, il est temps de passer à la gestion de la filtration.
 
- Il y a quelques règles à respecter et surtout une !
+Il y a quelques règles à respecter, et surtout une en particulier !
 
-La règle la plus importante est que si on lance la filtration, elle doit faire un cycle complet, c'est à dire, que le temps de filtration minimum est calculé sur le volume d'eau total de piscine divisé par la volume d'eau filtrée par votre pompe sur 1 heure.
+La règle la plus importante est que si on lance la filtration, elle doit faire un cycle complet. Cela signifie que le temps de filtration minimum est calculé sur le volume total d'eau de la piscine divisé par le volume d'eau filtrée par votre pompe en une heure.
 
-Si votre pompe est une 6M3/h et que le volume d'eau de votre piscine est de 16M3, vous devez diviser 30M3 par 8M3/h pour trouver le temps qu'il faut à votre pompe pour filtrer la volume d'eau total de votre piscine.
+Par exemple, si votre pompe a une capacité de 6 m³/h et que le volume d'eau de votre piscine est de 16 m³, vous devez diviser 16 m³ par 6 m³/h pour trouver le temps nécessaire à votre pompe pour filtrer le volume total d'eau de votre piscine.
 
 16 / 6 = 2.66
 
-Dans ma configuration, il faut environ 2h45 arrondit à 3h pour une filtration correcte.
+Dans ma configuration, il faut environ 2h45, arrondi à 3h, pour une filtration correcte.
 
-Passons maintenant au code pour indiquer l'activation/désactivation de la prise connecté de la filtration. Pour cela, toujours dans le fichier "configuraration.yaml" et dans la partie "binary_sensor" nous allons gérer tout ça !
+Passons maintenant au code pour indiquer l'activation/désactivation de la prise connectée de la filtration. Pour cela, toujours dans le fichier "configuration.yaml" et dans la partie "binary_sensor", nous allons gérer tout ça !
 
-Dans le code suivant, je récupère la température de l'eau de ma piscine à la variable "set temperature" et je cherche l'heure actuelle avec la variable "set heure"
+Dans le code suivant, je récupère la température de l'eau de ma piscine dans la variable "set_temperature" et je cherche l'heure actuelle avec la variable "set_heure".
 
 ```
 {% set temperature = states['sensor.piscine_temperature_evolutive'].state | float %}
@@ -88,7 +88,7 @@ Dans pour détailler tout ça, je commence par une condition sur la température
 ```
 {% if (temperature < 10 ) %}
 ```
-Ensuite, si l'heure est entre 10h00 et 10h30, alors on aactive la prise connecté, idem, si il est entre 12h00 et 12h30, entre 14h00 et 14h30 puis entre 16h00 et 16h30. Entre ces heures là la prise est sur off. Ici, je n'ai pas respecté la temps de filtration minimum mais en règle générale, cette partie ne se déclanche jamais chez moi car j'installe ma filtration quand mon eau est à plus de 10°c, c'est juste au cas où...
+Ensuite, si l'heure est entre 10h00 et 10h30, alors on active la prise connecté, idem, si il est entre 12h00 et 12h30, entre 14h00 et 14h30 puis entre 16h00 et 16h30. Entre ces heures là la prise est sur off. Ici, je n'ai pas respecté la temps de filtration minimum mais en règle générale, cette partie ne se déclanche jamais chez moi car j'installe ma filtration quand mon eau est à plus de 10°c, c'est juste au cas où...
 
 ```
             {% if (heure >= "10:00" and heure <= "10:30") %}
