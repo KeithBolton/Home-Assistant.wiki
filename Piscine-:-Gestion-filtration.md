@@ -281,5 +281,6 @@ action:
 mode: single
 ```
 
+Redémarrez HA et le tour est joué !!
 
 Voilà, vous savez tout pour gérer au mieux la filtration de votre piscine sans rien faire 😉
