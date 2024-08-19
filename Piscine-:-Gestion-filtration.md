@@ -14,7 +14,8 @@ Allez, c'est parti !
 
 Si vous souhaitez faire un relevé avec une température fixe, vous devez enregistrer la température de l'eau à une heure précise chaque jour. Dans ce cas, commencez par créer un input_number dans votre fichier "configuration.yaml".
 
-```input_number:
+```
+input_number:
   # Enregistrement de la température de l'eau de la piscine
   piscine_temperature:
     name: Piscine Température 6h matin
